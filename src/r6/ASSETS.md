@@ -102,3 +102,16 @@ normalBoy .35/-.06, blackAnime -.50/-.05, golden -.40/-.01,
 nerdGlasses .20/.25, thickGlasses .05/.15, shades .13/.15.
 Skins: Clara #f5cd30 -> #f2cd9e (WARM); Rose #eab892 -> #ffcc99 (PASTEL).
 Extra Kid unchanged by design. Final sheet: cast-sheet-final.png.
+
+## Custom anime face decals (Birthday Voice episode, 2026-11-27)
+Drawn programmatically with PIL (`ordinance-bday-build/make_faces.py`, 2048
+supersample -> 1024px transparent PNGs, layout matched to the classic decal
+grid), NOT fetched. Registered in R6Avatar.ts as face alts and in cast.ts as
+the default face sets for Jimmy and Emma (mirrored here from the bday build;
+this folder is the canonical library):
+- `cast/face_anime_jimmy_{happy,hopeful,sad,crying,shocked}.png` — brown irises
+- `cast/face_anime_emma_{deadpan,annoyed,soft,gentle}.png` — teal-green irises
+Swap per beat via `avatar.setFace('animeSad')` etc. Other cast members keep
+catalog faces. The Birthday Voice home/bakery sets, story-driven wall clock,
+speech-bubble voice-loss system and cake live in `ordinance-bday-build`
+(src/Main.tsx) and can be lifted the same way.

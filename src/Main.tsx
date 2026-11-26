@@ -580,7 +580,7 @@ const updateScene = (r: Refs, frame: number) => {
     if (t >= EV.sign) {
       r.sign.visible = true;
       const sp2 = spr(frame, Math.round(EV.sign * FPS), 10, 200);
-      r.sign.position.set(HX - 1.3, 1.95 + 0.35 * sp2, 1.15);
+      r.sign.position.set(HX - 0.92, 1.95 + 0.35 * sp2, 1.15);
       r.sign.rotation.x = -0.12;
       r.jimmy.armL.rotation.x = -1.15; r.jimmy.armR.rotation.x = -1.15;
     }
