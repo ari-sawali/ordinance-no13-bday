@@ -1,0 +1,559 @@
+{
+ "dur": 79.972,
+ "fps": 30,
+ "frames": 2399,
+ "segs": [
+  {
+   "i": 0,
+   "at": 0.2,
+   "dur": 6.177,
+   "file": "seg1.mp3",
+   "text": "In this town, if nobody wishes you happy birthday before midnight, you lose your voice. Forever."
+  },
+  {
+   "i": 1,
+   "at": 6.827,
+   "dur": 5.341,
+   "file": "seg2.mp3",
+   "text": "Today was Jimmy's birthday. He woke before the sun, put on his best shirt, and waited."
+  },
+  {
+   "i": 2,
+   "at": 12.417,
+   "dur": 7.663,
+   "file": "seg3.mp3",
+   "text": "His mom rushed past. \"Later, sweetie. I promise.\" His dad stared at the calendar... then watered the plant."
+  },
+  {
+   "i": 3,
+   "at": 20.38,
+   "dur": 4.04,
+   "file": "seg4.mp3",
+   "text": "At breakfast, Jimmy wore a paper party hat. Nobody looked up."
+  },
+  {
+   "i": 4,
+   "at": 24.67,
+   "dur": 5.759,
+   "file": "seg5.mp3",
+   "text": "At Tom's bakery, he pointed at the biggest cake. Tom just smiled... and sold it to him."
+  },
+  {
+   "i": 5,
+   "at": 30.729,
+   "dur": 4.319,
+   "file": "seg6.mp3",
+   "text": "He had bought his own birthday cake. He just needed one person to remember."
+  },
+  {
+   "i": 6,
+   "at": 35.297,
+   "dur": 8.916,
+   "file": "seg7.mp3",
+   "text": "At six, his voice cracked. At nine, it was only a whisper. By eleven, it was gone. He held up a paper sign. It said: please."
+  },
+  {
+   "i": 7,
+   "at": 44.664,
+   "dur": 7.755,
+   "file": "seg8.mp3",
+   "text": "At half past eleven, he showed his mom the cake. She smiled, tired. \"Tomorrow, okay?\" And she turned off the light."
+  },
+  {
+   "i": 8,
+   "at": 52.919,
+   "dur": 5.201,
+   "file": "seg9.mp3",
+   "text": "Eleven fifty-nine. A dark kitchen. A boy. A cake. One minute left."
+  },
+  {
+   "i": 9,
+   "at": 58.571,
+   "dur": 5.48,
+   "file": "seg10.mp3",
+   "text": "Then, a match struck. Emma. Candles, hidden all day. She had never forgotten."
+  },
+  {
+   "i": 10,
+   "at": 64.251,
+   "dur": 5.573,
+   "file": "seg11.mp3",
+   "text": "When they were little, she was always the first to say it. This year, she wanted to be first again."
+  },
+  {
+   "i": 11,
+   "at": 70.073,
+   "dur": 4.69,
+   "file": "seg12.mp3",
+   "text": "Midnight. Jimmy opened his mouth... and his voice came back. On a single word."
+  },
+  {
+   "i": 12,
+   "at": 75.214,
+   "dur": 3.158,
+   "file": "seg13.mp3",
+   "text": "Some rules are curses. Some people are the cure."
+  }
+ ],
+ "subtitles": [
+  {
+   "start": 0.2,
+   "end": 2.13,
+   "text": "In this town, if nobody"
+  },
+  {
+   "start": 2.13,
+   "end": 4.061,
+   "text": "wishes you happy birthday before"
+  },
+  {
+   "start": 4.061,
+   "end": 5.991,
+   "text": "midnight, you lose your voice."
+  },
+  {
+   "start": 5.991,
+   "end": 6.377,
+   "text": "Forever."
+  },
+  {
+   "start": 6.827,
+   "end": 8.162,
+   "text": "Today was Jimmy's birthday."
+  },
+  {
+   "start": 8.162,
+   "end": 9.831,
+   "text": "He woke before the sun,"
+  },
+  {
+   "start": 9.831,
+   "end": 11.5,
+   "text": "put on his best shirt,"
+  },
+  {
+   "start": 11.5,
+   "end": 12.168,
+   "text": "and waited."
+  },
+  {
+   "start": 12.417,
+   "end": 14.12,
+   "text": "His mom rushed past."
+  },
+  {
+   "start": 14.12,
+   "end": 15.823,
+   "text": "Later, sweetie. I promise."
+  },
+  {
+   "start": 15.823,
+   "end": 17.951,
+   "text": "His dad stared at the"
+  },
+  {
+   "start": 17.951,
+   "end": 20.08,
+   "text": "calendar... then watered the plant."
+  },
+  {
+   "start": 20.38,
+   "end": 22.216,
+   "text": "At breakfast, Jimmy wore a"
+  },
+  {
+   "start": 22.216,
+   "end": 23.318,
+   "text": "paper party hat."
+  },
+  {
+   "start": 23.318,
+   "end": 24.42,
+   "text": "Nobody looked up."
+  },
+  {
+   "start": 24.67,
+   "end": 26.364,
+   "text": "At Tom's bakery, he pointed"
+  },
+  {
+   "start": 26.364,
+   "end": 27.719,
+   "text": "at the biggest cake."
+  },
+  {
+   "start": 27.719,
+   "end": 28.735,
+   "text": "Tom just smiled..."
+  },
+  {
+   "start": 28.735,
+   "end": 30.429,
+   "text": "and sold it to him."
+  },
+  {
+   "start": 30.729,
+   "end": 32.271,
+   "text": "He had bought his own"
+  },
+  {
+   "start": 32.271,
+   "end": 33.814,
+   "text": "birthday cake. He just needed"
+  },
+  {
+   "start": 33.814,
+   "end": 35.048,
+   "text": "one person to remember."
+  },
+  {
+   "start": 35.297,
+   "end": 37.012,
+   "text": "At six, his voice cracked."
+  },
+  {
+   "start": 37.012,
+   "end": 38.726,
+   "text": "At nine, it was only"
+  },
+  {
+   "start": 38.726,
+   "end": 40.441,
+   "text": "a whisper. By eleven, it"
+  },
+  {
+   "start": 40.441,
+   "end": 42.155,
+   "text": "was gone. He held up"
+  },
+  {
+   "start": 42.155,
+   "end": 43.184,
+   "text": "a paper sign."
+  },
+  {
+   "start": 43.184,
+   "end": 44.213,
+   "text": "It said: please."
+  },
+  {
+   "start": 44.664,
+   "end": 46.51,
+   "text": "At half past eleven, he"
+  },
+  {
+   "start": 46.51,
+   "end": 48.357,
+   "text": "showed his mom the cake."
+  },
+  {
+   "start": 48.357,
+   "end": 49.465,
+   "text": "She smiled, tired."
+  },
+  {
+   "start": 49.465,
+   "end": 51.311,
+   "text": "Tomorrow, okay? And she turned"
+  },
+  {
+   "start": 51.311,
+   "end": 52.419,
+   "text": "off the light."
+  },
+  {
+   "start": 52.919,
+   "end": 55.086,
+   "text": "Eleven fifty-nine. A dark kitchen."
+  },
+  {
+   "start": 55.086,
+   "end": 56.82,
+   "text": "A boy. A cake."
+  },
+  {
+   "start": 56.82,
+   "end": 58.12,
+   "text": "One minute left."
+  },
+  {
+   "start": 58.571,
+   "end": 60.257,
+   "text": "Then, a match struck."
+  },
+  {
+   "start": 60.257,
+   "end": 62.365,
+   "text": "Emma. Candles, hidden all day."
+  },
+  {
+   "start": 62.365,
+   "end": 64.051,
+   "text": "She had never forgotten."
+  },
+  {
+   "start": 64.251,
+   "end": 65.644,
+   "text": "When they were little, she"
+  },
+  {
+   "start": 65.644,
+   "end": 67.037,
+   "text": "was always the first to"
+  },
+  {
+   "start": 67.037,
+   "end": 68.431,
+   "text": "say it. This year, she"
+  },
+  {
+   "start": 68.431,
+   "end": 69.824,
+   "text": "wanted to be first again."
+  },
+  {
+   "start": 70.073,
+   "end": 71.748,
+   "text": "Midnight. Jimmy opened his mouth..."
+  },
+  {
+   "start": 71.748,
+   "end": 73.423,
+   "text": "and his voice came back."
+  },
+  {
+   "start": 73.423,
+   "end": 74.763,
+   "text": "On a single word."
+  },
+  {
+   "start": 75.214,
+   "end": 76.618,
+   "text": "Some rules are curses."
+  },
+  {
+   "start": 76.618,
+   "end": 78.372,
+   "text": "Some people are the cure."
+  }
+ ],
+ "shots": [
+  {
+   "shot": 0,
+   "from": 0.2,
+   "to": 6.377
+  },
+  {
+   "shot": 1,
+   "from": 6.827,
+   "to": 12.168
+  },
+  {
+   "shot": 2,
+   "from": 12.417,
+   "to": 20.08
+  },
+  {
+   "shot": 3,
+   "from": 20.38,
+   "to": 24.42
+  },
+  {
+   "shot": 4,
+   "from": 24.67,
+   "to": 30.429
+  },
+  {
+   "shot": 5,
+   "from": 30.729,
+   "to": 35.048
+  },
+  {
+   "shot": 6,
+   "from": 35.297,
+   "to": 44.213
+  },
+  {
+   "shot": 7,
+   "from": 44.664,
+   "to": 52.419
+  },
+  {
+   "shot": 8,
+   "from": 52.919,
+   "to": 58.12
+  },
+  {
+   "shot": 9,
+   "from": 58.571,
+   "to": 69.824
+  },
+  {
+   "shot": 10,
+   "from": 70.073,
+   "to": 74.763
+  },
+  {
+   "shot": 11,
+   "from": 75.214,
+   "to": 79.972
+  }
+ ],
+ "ev": {
+  "six": 35.297,
+  "nine": 37.012,
+  "eleven": 39.412,
+  "sign": 41.127,
+  "light_off": 49.465,
+  "match": 59.321,
+  "wish": 69.523,
+  "midnight": 70.123,
+  "voice_back": 72.973,
+  "endcard": 75.114
+ },
+ "sfx": [
+  {
+   "t": 0.0,
+   "type": "impact",
+   "gain": 0.4
+  },
+  {
+   "t": 35.297,
+   "type": "ticks",
+   "d": 6.615,
+   "step": 1.0,
+   "gain": 0.3
+  },
+  {
+   "t": 52.919,
+   "type": "ticks",
+   "d": 5.201,
+   "step": 1.0,
+   "gain": 0.24
+  },
+  {
+   "t": 49.465,
+   "type": "click",
+   "gain": 0.7
+  },
+  {
+   "t": 59.321,
+   "type": "match",
+   "gain": 0.85
+  },
+  {
+   "t": 69.523,
+   "type": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 70.123,
+   "type": "bell",
+   "f": 659,
+   "gain": 0.38
+  },
+  {
+   "t": 71.173,
+   "type": "bell",
+   "f": 659,
+   "gain": 0.26
+  },
+  {
+   "t": 72.973,
+   "type": "sparkle",
+   "gain": 0.55
+  },
+  {
+   "t": 75.114,
+   "type": "bell",
+   "f": 1318,
+   "gain": 0.3
+  },
+  {
+   "t": 6.627,
+   "type": "whoosh",
+   "d": 0.4,
+   "gain": 0.2
+  },
+  {
+   "t": 12.217,
+   "type": "whoosh",
+   "d": 0.4,
+   "gain": 0.2
+  },
+  {
+   "t": 20.18,
+   "type": "whoosh",
+   "d": 0.4,
+   "gain": 0.2
+  },
+  {
+   "t": 24.47,
+   "type": "whoosh",
+   "d": 0.4,
+   "gain": 0.2
+  },
+  {
+   "t": 30.529,
+   "type": "whoosh",
+   "d": 0.4,
+   "gain": 0.2
+  },
+  {
+   "t": 35.097,
+   "type": "whoosh",
+   "d": 0.4,
+   "gain": 0.2
+  },
+  {
+   "t": 44.464,
+   "type": "whoosh",
+   "d": 0.4,
+   "gain": 0.2
+  },
+  {
+   "t": 52.719,
+   "type": "whoosh",
+   "d": 0.4,
+   "gain": 0.2
+  },
+  {
+   "t": 58.371,
+   "type": "whoosh",
+   "d": 0.4,
+   "gain": 0.2
+  },
+  {
+   "t": 69.873,
+   "type": "whoosh",
+   "d": 0.4,
+   "gain": 0.2
+  },
+  {
+   "t": 75.014,
+   "type": "whoosh",
+   "d": 0.4,
+   "gain": 0.2
+  }
+ ],
+ "music": {
+  "bpm": 60,
+  "bars": [
+   "Am",
+   "F",
+   "C",
+   "G",
+   "Am",
+   "F",
+   "Dm",
+   "E",
+   "Am",
+   "F",
+   "C",
+   "E"
+  ],
+  "final": 79.672,
+  "swell_from": 59.321,
+  "payoff": 72.973
+ }
+}
