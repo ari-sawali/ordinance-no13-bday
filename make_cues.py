@@ -49,6 +49,20 @@ for s in segs:
         subs.append(dict(start=round(ct, 3), end=round(ct + cd, 3), text=c))
         ct += cd
 
+# kata per kata (caption gaya referensi: satu kata tampil pada satu waktu).
+# Distribusi proporsional panjang kata di dalam durasi segmen.
+words = []
+for s in segs:
+    ws = s['text'].replace('"', '').split()
+    weights = [len(w) + 1 for w in ws]
+    tw = sum(weights)
+    ct = s['at']
+    s['sents'] = sentence_starts(s)
+    for w, wt in zip(ws, weights):
+        wd = s['dur'] * wt / tw
+        words.append(dict(w=w, start=round(ct, 3), end=round(ct + wd, 3)))
+        ct += wd
+
 # shot per segmen (seg10+seg11 satu shot payoff yang sama)
 SHOT_OF = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 9, 10, 11]
 shots = []
@@ -67,7 +81,7 @@ ev = dict(
     nine=s7[1],
     eleven=s7[2],
     sign=s7[3],
-    light_off=s8[-1],
+    light_off=round(s8[-1] + 0.75, 3),  # "Tomorrow, okay?" diucapkan dulu, lampu mati di "and she turned..."
     match=round(segs[9]['at'] + 0.75, 3),
     wish=round(segs[11]['at'] - 0.55, 3),
     midnight=round(segs[11]['at'] + 0.05, 3),
@@ -92,7 +106,7 @@ music = dict(bpm=60, bars=['Am', 'F', 'C', 'G', 'Am', 'F', 'Dm', 'E', 'Am', 'F',
              final=round(TOTAL - 0.3, 3), swell_from=ev['match'], payoff=ev['voice_back'])
 
 json.dump(dict(dur=TOTAL, fps=30, frames=round(TOTAL * 30), segs=segs,
-               subtitles=subs, shots=shots, ev=ev, sfx=sfx, music=music),
+               subtitles=subs, words=words, shots=shots, ev=ev, sfx=sfx, music=music),
           open('src/cues.json', 'w'), indent=1)
 print('cues ok — dur', TOTAL, 's, frames', round(TOTAL * 30), ', segs', len(segs), ', subs', len(subs), ', shots', len(shots))
 print('ev:', ev)

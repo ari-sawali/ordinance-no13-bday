@@ -24,7 +24,12 @@ export type R6FaceName =
   | 'annoyed' | 'skeptic' | 'joyful' | 'knowitall' | 'default'
   // custom anime decals drawn for the Birthday Voice episode (make_faces.py)
   | 'animeHappy' | 'animeHopeful' | 'animeSad' | 'animeCrying' | 'animeShocked'
-  | 'animeDeadpan' | 'animeAnnoyed' | 'animeSoft' | 'animeGentle';
+  | 'animeDeadpan' | 'animeAnnoyed' | 'animeSoft' | 'animeGentle'
+  // BOLD classic-style decals (make_faces2.py) — reference 2CNBQtK2tes look:
+  // animated production, faces swap BIG per beat (huge grin / shocked / moustache)
+  | 'boldGrin' | 'boldHappy' | 'boldHopeful' | 'boldSmile' | 'boldDeadpan'
+  | 'boldSoft' | 'boldGentle' | 'boldAnnoyed' | 'boldSad' | 'boldWorried'
+  | 'boldCrying' | 'boldShocked' | 'boldMustache' | 'boldMustacheSad';
 export type R6Hair = 'pal' | 'auburn' | null;
 export type R6ShirtKey = 'jacket' | 'plaid' | 'denimHoodie' | 'guitarTee' | 'starburst' | 'teal'
   | 'stripedDenim' | 'motorcycle' | 'pizza' | 'greenJersey' | 'frankShirt' | 'police' | 'doctorScrubs';
@@ -58,6 +63,8 @@ export const loadR6Assets = (): Promise<R6Assets> => {
       const [smile, worried, creepy, blank, grin, gruff, smug, girl, woman,
         annoyed, skeptic, joyful, knowitall, def,
         aHappy, aHopeful, aSad, aCrying, aShocked, aDeadpan, aAnnoyed, aSoft, aGentle,
+        bGrin, bHappy, bHopeful, bSmile, bDeadpan, bSoft, bGentle, bAnnoyed, bSad, bWorried,
+        bCrying, bShocked, bMustache, bMustacheSad,
         shirt, pants, plaid, denimHoodie, guitarTee, starburst, teal, stripedDenim, motorcycle, pizza,
         greenJersey, frankShirt, police, doctorScrubs,
         blackJeans, beautifulJeans, greenJeans, jeans, rippedSkater, jeanShorts, bjWhiteShoes, bjSneakers, jeanShortsWS,
@@ -74,6 +81,13 @@ export const loadR6Assets = (): Promise<R6Assets> => {
         T('r6/cast/face_anime_jimmy_shocked.png'), T('r6/cast/face_anime_emma_deadpan.png'),
         T('r6/cast/face_anime_emma_annoyed.png'), T('r6/cast/face_anime_emma_soft.png'),
         T('r6/cast/face_anime_emma_gentle.png'),
+        T('r6/cast/face_bold_grin.png'), T('r6/cast/face_bold_happy.png'),
+        T('r6/cast/face_bold_hopeful.png'), T('r6/cast/face_bold_smile.png'),
+        T('r6/cast/face_bold_deadpan.png'), T('r6/cast/face_bold_soft.png'),
+        T('r6/cast/face_bold_gentle.png'), T('r6/cast/face_bold_annoyed.png'),
+        T('r6/cast/face_bold_sad.png'), T('r6/cast/face_bold_worried.png'),
+        T('r6/cast/face_bold_crying.png'), T('r6/cast/face_bold_shocked.png'),
+        T('r6/cast/face_bold_mustache.png'), T('r6/cast/face_bold_mustache_sad.png'),
         T('r6/shirt_jacket.png'), T('r6/pants_oakley.png'),
         T('r6/cast/shirt_plaid.png'), T('r6/cast/shirt_denimhoodie.png'), T('r6/cast/shirt_guitartee.png'),
         T('r6/cast/shirt_starburst.png'), T('r6/cast/shirt_teal.png'), T('r6/cast/shirt_stripeddenim.png'),
@@ -96,6 +110,8 @@ export const loadR6Assets = (): Promise<R6Assets> => {
       const allTex = [smile, worried, creepy, blank, grin, gruff, smug, girl, woman,
         annoyed, skeptic, joyful, knowitall, def,
         aHappy, aHopeful, aSad, aCrying, aShocked, aDeadpan, aAnnoyed, aSoft, aGentle,
+        bGrin, bHappy, bHopeful, bSmile, bDeadpan, bSoft, bGentle, bAnnoyed, bSad, bWorried,
+        bCrying, bShocked, bMustache, bMustacheSad,
         shirt, pants, plaid, denimHoodie, guitarTee, starburst, teal, stripedDenim, motorcycle, pizza,
         greenJersey, frankShirt, police, doctorScrubs,
         blackJeans, beautifulJeans, greenJeans, jeans, rippedSkater, jeanShorts, bjWhiteShoes, bjSneakers, jeanShortsWS];
@@ -108,7 +124,11 @@ export const loadR6Assets = (): Promise<R6Assets> => {
           annoyed, skeptic, joyful, knowitall, default: def,
           animeHappy: aHappy, animeHopeful: aHopeful, animeSad: aSad, animeCrying: aCrying,
           animeShocked: aShocked, animeDeadpan: aDeadpan, animeAnnoyed: aAnnoyed,
-          animeSoft: aSoft, animeGentle: aGentle},
+          animeSoft: aSoft, animeGentle: aGentle,
+          boldGrin: bGrin, boldHappy: bHappy, boldHopeful: bHopeful, boldSmile: bSmile,
+          boldDeadpan: bDeadpan, boldSoft: bSoft, boldGentle: bGentle, boldAnnoyed: bAnnoyed,
+          boldSad: bSad, boldWorried: bWorried, boldCrying: bCrying, boldShocked: bShocked,
+          boldMustache: bMustache, boldMustacheSad: bMustacheSad},
         shirt, pants,
         shirts: {jacket: shirt, plaid, denimHoodie, guitarTee, starburst, teal, stripedDenim, motorcycle, pizza,
           greenJersey, frankShirt, police, doctorScrubs},
@@ -231,8 +251,9 @@ const partTexture = (
   return t;
 };
 
-const lam = (c: string) => new THREE.MeshLambertMaterial({color: c});
-const lamTex = (t: THREE.Texture) => new THREE.MeshLambertMaterial({map: t});
+// slight plastic sheen (reference look: glossy game avatars, soft specular)
+const lam = (c: string) => new THREE.MeshPhongMaterial({color: c, shininess: 22, specular: new THREE.Color('#2a2a2a')});
+const lamTex = (t: THREE.Texture) => new THREE.MeshPhongMaterial({map: t, shininess: 22, specular: new THREE.Color('#2a2a2a')});
 
 export type R6Spec = {
   skin: string;        // head color (classic BrickColor hex)

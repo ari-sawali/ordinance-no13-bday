@@ -1,415 +1,1518 @@
 {
- "dur": 79.972,
+ "dur": 82.433,
  "fps": 30,
- "frames": 2399,
+ "frames": 2473,
  "segs": [
   {
    "i": 0,
    "at": 0.2,
-   "dur": 6.177,
+   "dur": 6.084,
    "file": "seg1.mp3",
-   "text": "In this town, if nobody wishes you happy birthday before midnight, you lose your voice. Forever."
+   "text": "In this town, if nobody wishes you happy birthday before midnight, you lose your voice. Forever.",
+   "sents": [
+    0.2,
+    5.904
+   ]
   },
   {
    "i": 1,
-   "at": 6.827,
-   "dur": 5.341,
+   "at": 6.734,
+   "dur": 5.48,
    "file": "seg2.mp3",
-   "text": "Today was Jimmy's birthday. He woke before the sun, put on his best shirt, and waited."
+   "text": "Today was Jimmy's birthday. He woke before the sun, put on his best shirt, and waited.",
+   "sents": [
+    6.734,
+    8.104
+   ]
   },
   {
    "i": 2,
-   "at": 12.417,
+   "at": 12.464,
    "dur": 7.663,
    "file": "seg3.mp3",
-   "text": "His mom rushed past. \"Later, sweetie. I promise.\" His dad stared at the calendar... then watered the plant."
+   "text": "His mom rushed past. \"Later, sweetie. I promise.\" His dad stared at the calendar... then watered the plant.",
+   "sents": [
+    12.464,
+    14.167,
+    15.018,
+    18.424
+   ]
   },
   {
    "i": 3,
-   "at": 20.38,
-   "dur": 4.04,
+   "at": 20.426,
+   "dur": 3.576,
    "file": "seg4.mp3",
-   "text": "At breakfast, Jimmy wore a paper party hat. Nobody looked up."
+   "text": "At breakfast, Jimmy wore a paper party hat. Nobody looked up.",
+   "sents": [
+    20.426,
+    23.027
+   ]
   },
   {
    "i": 4,
-   "at": 24.67,
-   "dur": 5.759,
+   "at": 24.252,
+   "dur": 5.062,
    "file": "seg5.mp3",
-   "text": "At Tom's bakery, he pointed at the biggest cake. Tom just smiled... and sold it to him."
+   "text": "At Tom's bakery, he pointed at the biggest cake. Tom just smiled... and sold it to him.",
+   "sents": [
+    24.252,
+    26.932,
+    27.825
+   ]
   },
   {
    "i": 5,
-   "at": 30.729,
+   "at": 29.614,
    "dur": 4.319,
    "file": "seg6.mp3",
-   "text": "He had bought his own birthday cake. He just needed one person to remember."
+   "text": "He had bought his own birthday cake. He just needed one person to remember.",
+   "sents": [
+    29.614,
+    31.774
+   ]
   },
   {
    "i": 6,
-   "at": 35.297,
-   "dur": 8.916,
+   "at": 34.183,
+   "dur": 10.17,
    "file": "seg7.mp3",
-   "text": "At six, his voice cracked. At nine, it was only a whisper. By eleven, it was gone. He held up a paper sign. It said: please."
+   "text": "At six, his voice cracked. At nine, it was only a whisper. By eleven, it was gone. He held up a paper sign. It said: please.",
+   "sents": [
+    34.183,
+    36.139,
+    38.877,
+    40.833,
+    43.18
+   ]
   },
   {
    "i": 7,
-   "at": 44.664,
-   "dur": 7.755,
+   "at": 44.803,
+   "dur": 7.291,
    "file": "seg8.mp3",
-   "text": "At half past eleven, he showed his mom the cake. She smiled, tired. \"Tomorrow, okay?\" And she turned off the light."
+   "text": "At half past eleven, he showed his mom the cake. She smiled, tired. \"Tomorrow, okay?\" And she turned off the light.",
+   "sents": [
+    44.803,
+    48.275,
+    49.316
+   ]
   },
   {
    "i": 8,
-   "at": 52.919,
-   "dur": 5.201,
+   "at": 52.594,
+   "dur": 6.269,
    "file": "seg9.mp3",
-   "text": "Eleven fifty-nine. A dark kitchen. A boy. A cake. One minute left."
+   "text": "Eleven fifty-nine. A dark kitchen. A boy. A cake. One minute left.",
+   "sents": [
+    52.594,
+    53.639,
+    55.206,
+    56.251,
+    57.296
+   ]
   },
   {
    "i": 9,
-   "at": 58.571,
-   "dur": 5.48,
+   "at": 59.314,
+   "dur": 6.037,
    "file": "seg10.mp3",
-   "text": "Then, a match struck. Emma. Candles, hidden all day. She had never forgotten."
+   "text": "Then, a match struck. Emma. Candles, hidden all day. She had never forgotten.",
+   "sents": [
+    59.314,
+    61.172,
+    61.636,
+    63.493
+   ]
   },
   {
    "i": 10,
-   "at": 64.251,
-   "dur": 5.573,
+   "at": 65.551,
+   "dur": 5.805,
    "file": "seg11.mp3",
-   "text": "When they were little, she was always the first to say it. This year, she wanted to be first again."
+   "text": "When they were little, she was always the first to say it. This year, she wanted to be first again.",
+   "sents": [
+    65.551,
+    69.034
+   ]
   },
   {
    "i": 11,
-   "at": 70.073,
-   "dur": 4.69,
+   "at": 71.606,
+   "dur": 5.805,
    "file": "seg12.mp3",
-   "text": "Midnight. Jimmy opened his mouth... and his voice came back. On a single word."
+   "text": "Midnight. Jimmy opened his mouth... and his voice came back. On a single word.",
+   "sents": [
+    71.606,
+    72.021,
+    73.679,
+    75.752
+   ]
   },
   {
    "i": 12,
-   "at": 75.214,
-   "dur": 3.158,
+   "at": 77.861,
+   "dur": 2.972,
    "file": "seg13.mp3",
-   "text": "Some rules are curses. Some people are the cure."
+   "text": "Some rules are curses. Some people are the cure.",
+   "sents": [
+    77.861,
+    79.182
+   ]
   }
  ],
  "subtitles": [
   {
    "start": 0.2,
-   "end": 2.13,
+   "end": 2.101,
    "text": "In this town, if nobody"
   },
   {
-   "start": 2.13,
-   "end": 4.061,
+   "start": 2.101,
+   "end": 4.002,
    "text": "wishes you happy birthday before"
   },
   {
-   "start": 4.061,
-   "end": 5.991,
+   "start": 4.002,
+   "end": 5.904,
    "text": "midnight, you lose your voice."
   },
   {
-   "start": 5.991,
-   "end": 6.377,
+   "start": 5.904,
+   "end": 6.284,
    "text": "Forever."
   },
   {
-   "start": 6.827,
-   "end": 8.162,
+   "start": 6.734,
+   "end": 8.104,
    "text": "Today was Jimmy's birthday."
   },
   {
-   "start": 8.162,
-   "end": 9.831,
+   "start": 8.104,
+   "end": 9.816,
    "text": "He woke before the sun,"
   },
   {
-   "start": 9.831,
-   "end": 11.5,
+   "start": 9.816,
+   "end": 11.529,
    "text": "put on his best shirt,"
   },
   {
-   "start": 11.5,
-   "end": 12.168,
+   "start": 11.529,
+   "end": 12.214,
    "text": "and waited."
   },
   {
-   "start": 12.417,
-   "end": 14.12,
+   "start": 12.464,
+   "end": 14.167,
    "text": "His mom rushed past."
   },
   {
-   "start": 14.12,
-   "end": 15.823,
+   "start": 14.167,
+   "end": 15.87,
    "text": "Later, sweetie. I promise."
   },
   {
-   "start": 15.823,
-   "end": 17.951,
+   "start": 15.87,
+   "end": 17.998,
    "text": "His dad stared at the"
   },
   {
-   "start": 17.951,
-   "end": 20.08,
+   "start": 17.998,
+   "end": 20.127,
    "text": "calendar... then watered the plant."
   },
   {
-   "start": 20.38,
-   "end": 22.216,
+   "start": 20.426,
+   "end": 22.051,
    "text": "At breakfast, Jimmy wore a"
   },
   {
-   "start": 22.216,
-   "end": 23.318,
+   "start": 22.051,
+   "end": 23.027,
    "text": "paper party hat."
   },
   {
-   "start": 23.318,
-   "end": 24.42,
+   "start": 23.027,
+   "end": 24.002,
    "text": "Nobody looked up."
   },
   {
-   "start": 24.67,
-   "end": 26.364,
+   "start": 24.252,
+   "end": 25.741,
    "text": "At Tom's bakery, he pointed"
   },
   {
-   "start": 26.364,
-   "end": 27.719,
+   "start": 25.741,
+   "end": 26.932,
    "text": "at the biggest cake."
   },
   {
-   "start": 27.719,
-   "end": 28.735,
+   "start": 26.932,
+   "end": 27.825,
    "text": "Tom just smiled..."
   },
   {
-   "start": 28.735,
-   "end": 30.429,
+   "start": 27.825,
+   "end": 29.314,
    "text": "and sold it to him."
   },
   {
-   "start": 30.729,
-   "end": 32.271,
+   "start": 29.614,
+   "end": 31.157,
    "text": "He had bought his own"
   },
   {
-   "start": 32.271,
-   "end": 33.814,
+   "start": 31.157,
+   "end": 32.699,
    "text": "birthday cake. He just needed"
   },
   {
-   "start": 33.814,
-   "end": 35.048,
+   "start": 32.699,
+   "end": 33.933,
    "text": "one person to remember."
   },
   {
-   "start": 35.297,
-   "end": 37.012,
+   "start": 34.183,
+   "end": 36.139,
    "text": "At six, his voice cracked."
   },
   {
-   "start": 37.012,
-   "end": 38.726,
+   "start": 36.139,
+   "end": 38.095,
    "text": "At nine, it was only"
   },
   {
-   "start": 38.726,
-   "end": 40.441,
+   "start": 38.095,
+   "end": 40.05,
    "text": "a whisper. By eleven, it"
   },
   {
-   "start": 40.441,
-   "end": 42.155,
+   "start": 40.05,
+   "end": 42.006,
    "text": "was gone. He held up"
   },
   {
-   "start": 42.155,
-   "end": 43.184,
+   "start": 42.006,
+   "end": 43.18,
    "text": "a paper sign."
   },
   {
-   "start": 43.184,
-   "end": 44.213,
+   "start": 43.18,
+   "end": 44.353,
    "text": "It said: please."
   },
   {
-   "start": 44.664,
-   "end": 46.51,
+   "start": 44.803,
+   "end": 46.539,
    "text": "At half past eleven, he"
   },
   {
-   "start": 46.51,
-   "end": 48.357,
+   "start": 46.539,
+   "end": 48.275,
    "text": "showed his mom the cake."
   },
   {
-   "start": 48.357,
-   "end": 49.465,
+   "start": 48.275,
+   "end": 49.316,
    "text": "She smiled, tired."
   },
   {
-   "start": 49.465,
-   "end": 51.311,
+   "start": 49.316,
+   "end": 51.052,
    "text": "Tomorrow, okay? And she turned"
   },
   {
-   "start": 51.311,
-   "end": 52.419,
+   "start": 51.052,
+   "end": 52.094,
    "text": "off the light."
   },
   {
-   "start": 52.919,
-   "end": 55.086,
+   "start": 52.594,
+   "end": 55.206,
    "text": "Eleven fifty-nine. A dark kitchen."
   },
   {
-   "start": 55.086,
-   "end": 56.82,
+   "start": 55.206,
+   "end": 57.296,
    "text": "A boy. A cake."
   },
   {
-   "start": 56.82,
-   "end": 58.12,
+   "start": 57.296,
+   "end": 58.863,
    "text": "One minute left."
   },
   {
-   "start": 58.571,
-   "end": 60.257,
+   "start": 59.314,
+   "end": 61.172,
    "text": "Then, a match struck."
   },
   {
-   "start": 60.257,
-   "end": 62.365,
+   "start": 61.172,
+   "end": 63.493,
    "text": "Emma. Candles, hidden all day."
   },
   {
-   "start": 62.365,
-   "end": 64.051,
+   "start": 63.493,
+   "end": 65.351,
    "text": "She had never forgotten."
   },
   {
-   "start": 64.251,
-   "end": 65.644,
+   "start": 65.551,
+   "end": 67.002,
    "text": "When they were little, she"
   },
   {
-   "start": 65.644,
-   "end": 67.037,
+   "start": 67.002,
+   "end": 68.454,
    "text": "was always the first to"
   },
   {
-   "start": 67.037,
-   "end": 68.431,
+   "start": 68.454,
+   "end": 69.905,
    "text": "say it. This year, she"
   },
   {
-   "start": 68.431,
-   "end": 69.824,
+   "start": 69.905,
+   "end": 71.356,
    "text": "wanted to be first again."
   },
   {
-   "start": 70.073,
-   "end": 71.748,
+   "start": 71.606,
+   "end": 73.679,
    "text": "Midnight. Jimmy opened his mouth..."
   },
   {
-   "start": 71.748,
-   "end": 73.423,
+   "start": 73.679,
+   "end": 75.752,
    "text": "and his voice came back."
   },
   {
-   "start": 73.423,
-   "end": 74.763,
+   "start": 75.752,
+   "end": 77.411,
    "text": "On a single word."
   },
   {
-   "start": 75.214,
-   "end": 76.618,
+   "start": 77.861,
+   "end": 79.182,
    "text": "Some rules are curses."
   },
   {
-   "start": 76.618,
-   "end": 78.372,
+   "start": 79.182,
+   "end": 80.833,
    "text": "Some people are the cure."
+  }
+ ],
+ "words": [
+  {
+   "w": "In",
+   "start": 0.2,
+   "end": 0.388
+  },
+  {
+   "w": "this",
+   "start": 0.388,
+   "end": 0.702
+  },
+  {
+   "w": "town,",
+   "start": 0.702,
+   "end": 1.078
+  },
+  {
+   "w": "if",
+   "start": 1.078,
+   "end": 1.266
+  },
+  {
+   "w": "nobody",
+   "start": 1.266,
+   "end": 1.705
+  },
+  {
+   "w": "wishes",
+   "start": 1.705,
+   "end": 2.144
+  },
+  {
+   "w": "you",
+   "start": 2.144,
+   "end": 2.395
+  },
+  {
+   "w": "happy",
+   "start": 2.395,
+   "end": 2.772
+  },
+  {
+   "w": "birthday",
+   "start": 2.772,
+   "end": 3.336
+  },
+  {
+   "w": "before",
+   "start": 3.336,
+   "end": 3.775
+  },
+  {
+   "w": "midnight,",
+   "start": 3.775,
+   "end": 4.402
+  },
+  {
+   "w": "you",
+   "start": 4.402,
+   "end": 4.653
+  },
+  {
+   "w": "lose",
+   "start": 4.653,
+   "end": 4.967
+  },
+  {
+   "w": "your",
+   "start": 4.967,
+   "end": 5.28
+  },
+  {
+   "w": "voice.",
+   "start": 5.28,
+   "end": 5.72
+  },
+  {
+   "w": "Forever.",
+   "start": 5.72,
+   "end": 6.284
+  },
+  {
+   "w": "Today",
+   "start": 6.734,
+   "end": 7.112
+  },
+  {
+   "w": "was",
+   "start": 7.112,
+   "end": 7.364
+  },
+  {
+   "w": "Jimmy's",
+   "start": 7.364,
+   "end": 7.868
+  },
+  {
+   "w": "birthday.",
+   "start": 7.868,
+   "end": 8.498
+  },
+  {
+   "w": "He",
+   "start": 8.498,
+   "end": 8.687
+  },
+  {
+   "w": "woke",
+   "start": 8.687,
+   "end": 9.002
+  },
+  {
+   "w": "before",
+   "start": 9.002,
+   "end": 9.443
+  },
+  {
+   "w": "the",
+   "start": 9.443,
+   "end": 9.694
+  },
+  {
+   "w": "sun,",
+   "start": 9.694,
+   "end": 10.009
+  },
+  {
+   "w": "put",
+   "start": 10.009,
+   "end": 10.261
+  },
+  {
+   "w": "on",
+   "start": 10.261,
+   "end": 10.45
+  },
+  {
+   "w": "his",
+   "start": 10.45,
+   "end": 10.702
+  },
+  {
+   "w": "best",
+   "start": 10.702,
+   "end": 11.017
+  },
+  {
+   "w": "shirt,",
+   "start": 11.017,
+   "end": 11.458
+  },
+  {
+   "w": "and",
+   "start": 11.458,
+   "end": 11.71
+  },
+  {
+   "w": "waited.",
+   "start": 11.71,
+   "end": 12.214
+  },
+  {
+   "w": "His",
+   "start": 12.464,
+   "end": 12.753
+  },
+  {
+   "w": "mom",
+   "start": 12.753,
+   "end": 13.042
+  },
+  {
+   "w": "rushed",
+   "start": 13.042,
+   "end": 13.548
+  },
+  {
+   "w": "past.",
+   "start": 13.548,
+   "end": 13.982
+  },
+  {
+   "w": "Later,",
+   "start": 13.982,
+   "end": 14.488
+  },
+  {
+   "w": "sweetie.",
+   "start": 14.488,
+   "end": 15.139
+  },
+  {
+   "w": "I",
+   "start": 15.139,
+   "end": 15.283
+  },
+  {
+   "w": "promise.",
+   "start": 15.283,
+   "end": 15.934
+  },
+  {
+   "w": "His",
+   "start": 15.934,
+   "end": 16.223
+  },
+  {
+   "w": "dad",
+   "start": 16.223,
+   "end": 16.512
+  },
+  {
+   "w": "stared",
+   "start": 16.512,
+   "end": 17.018
+  },
+  {
+   "w": "at",
+   "start": 17.018,
+   "end": 17.235
+  },
+  {
+   "w": "the",
+   "start": 17.235,
+   "end": 17.524
+  },
+  {
+   "w": "calendar...",
+   "start": 17.524,
+   "end": 18.392
+  },
+  {
+   "w": "then",
+   "start": 18.392,
+   "end": 18.753
+  },
+  {
+   "w": "watered",
+   "start": 18.753,
+   "end": 19.332
+  },
+  {
+   "w": "the",
+   "start": 19.332,
+   "end": 19.621
+  },
+  {
+   "w": "plant.",
+   "start": 19.621,
+   "end": 20.127
+  },
+  {
+   "w": "At",
+   "start": 20.426,
+   "end": 20.599
+  },
+  {
+   "w": "breakfast,",
+   "start": 20.599,
+   "end": 21.233
+  },
+  {
+   "w": "Jimmy",
+   "start": 21.233,
+   "end": 21.58
+  },
+  {
+   "w": "wore",
+   "start": 21.58,
+   "end": 21.868
+  },
+  {
+   "w": "a",
+   "start": 21.868,
+   "end": 21.983
+  },
+  {
+   "w": "paper",
+   "start": 21.983,
+   "end": 22.329
+  },
+  {
+   "w": "party",
+   "start": 22.329,
+   "end": 22.675
+  },
+  {
+   "w": "hat.",
+   "start": 22.675,
+   "end": 22.964
+  },
+  {
+   "w": "Nobody",
+   "start": 22.964,
+   "end": 23.368
+  },
+  {
+   "w": "looked",
+   "start": 23.368,
+   "end": 23.771
+  },
+  {
+   "w": "up.",
+   "start": 23.771,
+   "end": 24.002
+  },
+  {
+   "w": "At",
+   "start": 24.252,
+   "end": 24.425
+  },
+  {
+   "w": "Tom's",
+   "start": 24.425,
+   "end": 24.77
+  },
+  {
+   "w": "bakery,",
+   "start": 24.77,
+   "end": 25.23
+  },
+  {
+   "w": "he",
+   "start": 25.23,
+   "end": 25.402
+  },
+  {
+   "w": "pointed",
+   "start": 25.402,
+   "end": 25.863
+  },
+  {
+   "w": "at",
+   "start": 25.863,
+   "end": 26.035
+  },
+  {
+   "w": "the",
+   "start": 26.035,
+   "end": 26.265
+  },
+  {
+   "w": "biggest",
+   "start": 26.265,
+   "end": 26.725
+  },
+  {
+   "w": "cake.",
+   "start": 26.725,
+   "end": 27.071
+  },
+  {
+   "w": "Tom",
+   "start": 27.071,
+   "end": 27.301
+  },
+  {
+   "w": "just",
+   "start": 27.301,
+   "end": 27.588
+  },
+  {
+   "w": "smiled...",
+   "start": 27.588,
+   "end": 28.164
+  },
+  {
+   "w": "and",
+   "start": 28.164,
+   "end": 28.394
+  },
+  {
+   "w": "sold",
+   "start": 28.394,
+   "end": 28.681
+  },
+  {
+   "w": "it",
+   "start": 28.681,
+   "end": 28.854
+  },
+  {
+   "w": "to",
+   "start": 28.854,
+   "end": 29.026
+  },
+  {
+   "w": "him.",
+   "start": 29.026,
+   "end": 29.314
+  },
+  {
+   "w": "He",
+   "start": 29.614,
+   "end": 29.784
+  },
+  {
+   "w": "had",
+   "start": 29.784,
+   "end": 30.012
+  },
+  {
+   "w": "bought",
+   "start": 30.012,
+   "end": 30.41
+  },
+  {
+   "w": "his",
+   "start": 30.41,
+   "end": 30.637
+  },
+  {
+   "w": "own",
+   "start": 30.637,
+   "end": 30.864
+  },
+  {
+   "w": "birthday",
+   "start": 30.864,
+   "end": 31.376
+  },
+  {
+   "w": "cake.",
+   "start": 31.376,
+   "end": 31.717
+  },
+  {
+   "w": "He",
+   "start": 31.717,
+   "end": 31.887
+  },
+  {
+   "w": "just",
+   "start": 31.887,
+   "end": 32.171
+  },
+  {
+   "w": "needed",
+   "start": 32.171,
+   "end": 32.569
+  },
+  {
+   "w": "one",
+   "start": 32.569,
+   "end": 32.796
+  },
+  {
+   "w": "person",
+   "start": 32.796,
+   "end": 33.194
+  },
+  {
+   "w": "to",
+   "start": 33.194,
+   "end": 33.365
+  },
+  {
+   "w": "remember.",
+   "start": 33.365,
+   "end": 33.933
+  },
+  {
+   "w": "At",
+   "start": 34.183,
+   "end": 34.427
+  },
+  {
+   "w": "six,",
+   "start": 34.427,
+   "end": 34.834
+  },
+  {
+   "w": "his",
+   "start": 34.834,
+   "end": 35.159
+  },
+  {
+   "w": "voice",
+   "start": 35.159,
+   "end": 35.647
+  },
+  {
+   "w": "cracked.",
+   "start": 35.647,
+   "end": 36.38
+  },
+  {
+   "w": "At",
+   "start": 36.38,
+   "end": 36.624
+  },
+  {
+   "w": "nine,",
+   "start": 36.624,
+   "end": 37.112
+  },
+  {
+   "w": "it",
+   "start": 37.112,
+   "end": 37.356
+  },
+  {
+   "w": "was",
+   "start": 37.356,
+   "end": 37.681
+  },
+  {
+   "w": "only",
+   "start": 37.681,
+   "end": 38.088
+  },
+  {
+   "w": "a",
+   "start": 38.088,
+   "end": 38.251
+  },
+  {
+   "w": "whisper.",
+   "start": 38.251,
+   "end": 38.983
+  },
+  {
+   "w": "By",
+   "start": 38.983,
+   "end": 39.227
+  },
+  {
+   "w": "eleven,",
+   "start": 39.227,
+   "end": 39.878
+  },
+  {
+   "w": "it",
+   "start": 39.878,
+   "end": 40.122
+  },
+  {
+   "w": "was",
+   "start": 40.122,
+   "end": 40.448
+  },
+  {
+   "w": "gone.",
+   "start": 40.448,
+   "end": 40.936
+  },
+  {
+   "w": "He",
+   "start": 40.936,
+   "end": 41.18
+  },
+  {
+   "w": "held",
+   "start": 41.18,
+   "end": 41.587
+  },
+  {
+   "w": "up",
+   "start": 41.587,
+   "end": 41.831
+  },
+  {
+   "w": "a",
+   "start": 41.831,
+   "end": 41.994
+  },
+  {
+   "w": "paper",
+   "start": 41.994,
+   "end": 42.482
+  },
+  {
+   "w": "sign.",
+   "start": 42.482,
+   "end": 42.97
+  },
+  {
+   "w": "It",
+   "start": 42.97,
+   "end": 43.214
+  },
+  {
+   "w": "said:",
+   "start": 43.214,
+   "end": 43.702
+  },
+  {
+   "w": "please.",
+   "start": 43.702,
+   "end": 44.353
+  },
+  {
+   "w": "At",
+   "start": 44.803,
+   "end": 44.995
+  },
+  {
+   "w": "half",
+   "start": 44.995,
+   "end": 45.315
+  },
+  {
+   "w": "past",
+   "start": 45.315,
+   "end": 45.634
+  },
+  {
+   "w": "eleven,",
+   "start": 45.634,
+   "end": 46.146
+  },
+  {
+   "w": "he",
+   "start": 46.146,
+   "end": 46.338
+  },
+  {
+   "w": "showed",
+   "start": 46.338,
+   "end": 46.786
+  },
+  {
+   "w": "his",
+   "start": 46.786,
+   "end": 47.041
+  },
+  {
+   "w": "mom",
+   "start": 47.041,
+   "end": 47.297
+  },
+  {
+   "w": "the",
+   "start": 47.297,
+   "end": 47.553
+  },
+  {
+   "w": "cake.",
+   "start": 47.553,
+   "end": 47.937
+  },
+  {
+   "w": "She",
+   "start": 47.937,
+   "end": 48.193
+  },
+  {
+   "w": "smiled,",
+   "start": 48.193,
+   "end": 48.704
+  },
+  {
+   "w": "tired.",
+   "start": 48.704,
+   "end": 49.152
+  },
+  {
+   "w": "Tomorrow,",
+   "start": 49.152,
+   "end": 49.792
+  },
+  {
+   "w": "okay?",
+   "start": 49.792,
+   "end": 50.175
+  },
+  {
+   "w": "And",
+   "start": 50.175,
+   "end": 50.431
+  },
+  {
+   "w": "she",
+   "start": 50.431,
+   "end": 50.687
+  },
+  {
+   "w": "turned",
+   "start": 50.687,
+   "end": 51.135
+  },
+  {
+   "w": "off",
+   "start": 51.135,
+   "end": 51.39
+  },
+  {
+   "w": "the",
+   "start": 51.39,
+   "end": 51.646
+  },
+  {
+   "w": "light.",
+   "start": 51.646,
+   "end": 52.094
+  },
+  {
+   "w": "Eleven",
+   "start": 52.594,
+   "end": 53.249
+  },
+  {
+   "w": "fifty-nine.",
+   "start": 53.249,
+   "end": 54.372
+  },
+  {
+   "w": "A",
+   "start": 54.372,
+   "end": 54.559
+  },
+  {
+   "w": "dark",
+   "start": 54.559,
+   "end": 55.027
+  },
+  {
+   "w": "kitchen.",
+   "start": 55.027,
+   "end": 55.869
+  },
+  {
+   "w": "A",
+   "start": 55.869,
+   "end": 56.056
+  },
+  {
+   "w": "boy.",
+   "start": 56.056,
+   "end": 56.524
+  },
+  {
+   "w": "A",
+   "start": 56.524,
+   "end": 56.711
+  },
+  {
+   "w": "cake.",
+   "start": 56.711,
+   "end": 57.272
+  },
+  {
+   "w": "One",
+   "start": 57.272,
+   "end": 57.647
+  },
+  {
+   "w": "minute",
+   "start": 57.647,
+   "end": 58.302
+  },
+  {
+   "w": "left.",
+   "start": 58.302,
+   "end": 58.863
+  },
+  {
+   "w": "Then,",
+   "start": 59.314,
+   "end": 59.778
+  },
+  {
+   "w": "a",
+   "start": 59.778,
+   "end": 59.933
+  },
+  {
+   "w": "match",
+   "start": 59.933,
+   "end": 60.398
+  },
+  {
+   "w": "struck.",
+   "start": 60.398,
+   "end": 61.017
+  },
+  {
+   "w": "Emma.",
+   "start": 61.017,
+   "end": 61.481
+  },
+  {
+   "w": "Candles,",
+   "start": 61.481,
+   "end": 62.178
+  },
+  {
+   "w": "hidden",
+   "start": 62.178,
+   "end": 62.719
+  },
+  {
+   "w": "all",
+   "start": 62.719,
+   "end": 63.029
+  },
+  {
+   "w": "day.",
+   "start": 63.029,
+   "end": 63.416
+  },
+  {
+   "w": "She",
+   "start": 63.416,
+   "end": 63.726
+  },
+  {
+   "w": "had",
+   "start": 63.726,
+   "end": 64.035
+  },
+  {
+   "w": "never",
+   "start": 64.035,
+   "end": 64.5
+  },
+  {
+   "w": "forgotten.",
+   "start": 64.5,
+   "end": 65.351
+  },
+  {
+   "w": "When",
+   "start": 65.551,
+   "end": 65.841
+  },
+  {
+   "w": "they",
+   "start": 65.841,
+   "end": 66.132
+  },
+  {
+   "w": "were",
+   "start": 66.132,
+   "end": 66.422
+  },
+  {
+   "w": "little,",
+   "start": 66.422,
+   "end": 66.886
+  },
+  {
+   "w": "she",
+   "start": 66.886,
+   "end": 67.118
+  },
+  {
+   "w": "was",
+   "start": 67.118,
+   "end": 67.351
+  },
+  {
+   "w": "always",
+   "start": 67.351,
+   "end": 67.757
+  },
+  {
+   "w": "the",
+   "start": 67.757,
+   "end": 67.989
+  },
+  {
+   "w": "first",
+   "start": 67.989,
+   "end": 68.337
+  },
+  {
+   "w": "to",
+   "start": 68.337,
+   "end": 68.512
+  },
+  {
+   "w": "say",
+   "start": 68.512,
+   "end": 68.744
+  },
+  {
+   "w": "it.",
+   "start": 68.744,
+   "end": 68.976
+  },
+  {
+   "w": "This",
+   "start": 68.976,
+   "end": 69.266
+  },
+  {
+   "w": "year,",
+   "start": 69.266,
+   "end": 69.615
+  },
+  {
+   "w": "she",
+   "start": 69.615,
+   "end": 69.847
+  },
+  {
+   "w": "wanted",
+   "start": 69.847,
+   "end": 70.253
+  },
+  {
+   "w": "to",
+   "start": 70.253,
+   "end": 70.427
+  },
+  {
+   "w": "be",
+   "start": 70.427,
+   "end": 70.601
+  },
+  {
+   "w": "first",
+   "start": 70.601,
+   "end": 70.95
+  },
+  {
+   "w": "again.",
+   "start": 70.95,
+   "end": 71.356
+  },
+  {
+   "w": "Midnight.",
+   "start": 71.606,
+   "end": 72.341
+  },
+  {
+   "w": "Jimmy",
+   "start": 72.341,
+   "end": 72.782
+  },
+  {
+   "w": "opened",
+   "start": 72.782,
+   "end": 73.296
+  },
+  {
+   "w": "his",
+   "start": 73.296,
+   "end": 73.59
+  },
+  {
+   "w": "mouth...",
+   "start": 73.59,
+   "end": 74.251
+  },
+  {
+   "w": "and",
+   "start": 74.251,
+   "end": 74.545
+  },
+  {
+   "w": "his",
+   "start": 74.545,
+   "end": 74.839
+  },
+  {
+   "w": "voice",
+   "start": 74.839,
+   "end": 75.28
+  },
+  {
+   "w": "came",
+   "start": 75.28,
+   "end": 75.647
+  },
+  {
+   "w": "back.",
+   "start": 75.647,
+   "end": 76.088
+  },
+  {
+   "w": "On",
+   "start": 76.088,
+   "end": 76.309
+  },
+  {
+   "w": "a",
+   "start": 76.309,
+   "end": 76.456
+  },
+  {
+   "w": "single",
+   "start": 76.456,
+   "end": 76.97
+  },
+  {
+   "w": "word.",
+   "start": 76.97,
+   "end": 77.411
+  },
+  {
+   "w": "Some",
+   "start": 77.861,
+   "end": 78.164
+  },
+  {
+   "w": "rules",
+   "start": 78.164,
+   "end": 78.528
+  },
+  {
+   "w": "are",
+   "start": 78.528,
+   "end": 78.771
+  },
+  {
+   "w": "curses.",
+   "start": 78.771,
+   "end": 79.256
+  },
+  {
+   "w": "Some",
+   "start": 79.256,
+   "end": 79.559
+  },
+  {
+   "w": "people",
+   "start": 79.559,
+   "end": 79.984
+  },
+  {
+   "w": "are",
+   "start": 79.984,
+   "end": 80.226
+  },
+  {
+   "w": "the",
+   "start": 80.226,
+   "end": 80.469
+  },
+  {
+   "w": "cure.",
+   "start": 80.469,
+   "end": 80.833
   }
  ],
  "shots": [
   {
    "shot": 0,
    "from": 0.2,
-   "to": 6.377
+   "to": 6.284
   },
   {
    "shot": 1,
-   "from": 6.827,
-   "to": 12.168
+   "from": 6.734,
+   "to": 12.214
   },
   {
    "shot": 2,
-   "from": 12.417,
-   "to": 20.08
+   "from": 12.464,
+   "to": 20.127
   },
   {
    "shot": 3,
-   "from": 20.38,
-   "to": 24.42
+   "from": 20.426,
+   "to": 24.002
   },
   {
    "shot": 4,
-   "from": 24.67,
-   "to": 30.429
+   "from": 24.252,
+   "to": 29.314
   },
   {
    "shot": 5,
-   "from": 30.729,
-   "to": 35.048
+   "from": 29.614,
+   "to": 33.933
   },
   {
    "shot": 6,
-   "from": 35.297,
-   "to": 44.213
+   "from": 34.183,
+   "to": 44.353
   },
   {
    "shot": 7,
-   "from": 44.664,
-   "to": 52.419
+   "from": 44.803,
+   "to": 52.094
   },
   {
    "shot": 8,
-   "from": 52.919,
-   "to": 58.12
+   "from": 52.594,
+   "to": 58.863
   },
   {
    "shot": 9,
-   "from": 58.571,
-   "to": 69.824
+   "from": 59.314,
+   "to": 71.356
   },
   {
    "shot": 10,
-   "from": 70.073,
-   "to": 74.763
+   "from": 71.606,
+   "to": 77.411
   },
   {
    "shot": 11,
-   "from": 75.214,
-   "to": 79.972
+   "from": 77.861,
+   "to": 82.433
   }
  ],
  "ev": {
-  "six": 35.297,
-  "nine": 37.012,
-  "eleven": 39.412,
-  "sign": 41.127,
-  "light_off": 49.465,
-  "match": 59.321,
-  "wish": 69.523,
-  "midnight": 70.123,
-  "voice_back": 72.973,
-  "endcard": 75.114
+  "six": 34.183,
+  "nine": 36.139,
+  "eleven": 38.877,
+  "sign": 40.833,
+  "light_off": 50.066,
+  "match": 60.064,
+  "wish": 71.056,
+  "midnight": 71.656,
+  "voice_back": 74.506,
+  "endcard": 77.761
  },
  "sfx": [
   {
@@ -418,119 +1521,119 @@
    "gain": 0.4
   },
   {
-   "t": 35.297,
+   "t": 34.183,
    "type": "ticks",
-   "d": 6.615,
+   "d": 7.194,
    "step": 1.0,
    "gain": 0.3
   },
   {
-   "t": 52.919,
+   "t": 52.594,
    "type": "ticks",
-   "d": 5.201,
+   "d": 6.269,
    "step": 1.0,
    "gain": 0.24
   },
   {
-   "t": 49.465,
+   "t": 50.066,
    "type": "click",
    "gain": 0.7
   },
   {
-   "t": 59.321,
+   "t": 60.064,
    "type": "match",
    "gain": 0.85
   },
   {
-   "t": 69.523,
+   "t": 71.056,
    "type": "pop",
    "gain": 0.35
   },
   {
-   "t": 70.123,
+   "t": 71.656,
    "type": "bell",
    "f": 659,
    "gain": 0.38
   },
   {
-   "t": 71.173,
+   "t": 72.706,
    "type": "bell",
    "f": 659,
    "gain": 0.26
   },
   {
-   "t": 72.973,
+   "t": 74.506,
    "type": "sparkle",
    "gain": 0.55
   },
   {
-   "t": 75.114,
+   "t": 77.761,
    "type": "bell",
    "f": 1318,
    "gain": 0.3
   },
   {
-   "t": 6.627,
+   "t": 6.534,
    "type": "whoosh",
    "d": 0.4,
    "gain": 0.2
   },
   {
-   "t": 12.217,
+   "t": 12.264,
    "type": "whoosh",
    "d": 0.4,
    "gain": 0.2
   },
   {
-   "t": 20.18,
+   "t": 20.226,
    "type": "whoosh",
    "d": 0.4,
    "gain": 0.2
   },
   {
-   "t": 24.47,
+   "t": 24.052,
    "type": "whoosh",
    "d": 0.4,
    "gain": 0.2
   },
   {
-   "t": 30.529,
+   "t": 29.414,
    "type": "whoosh",
    "d": 0.4,
    "gain": 0.2
   },
   {
-   "t": 35.097,
+   "t": 33.983,
    "type": "whoosh",
    "d": 0.4,
    "gain": 0.2
   },
   {
-   "t": 44.464,
+   "t": 44.603,
    "type": "whoosh",
    "d": 0.4,
    "gain": 0.2
   },
   {
-   "t": 52.719,
+   "t": 52.394,
    "type": "whoosh",
    "d": 0.4,
    "gain": 0.2
   },
   {
-   "t": 58.371,
+   "t": 59.114,
    "type": "whoosh",
    "d": 0.4,
    "gain": 0.2
   },
   {
-   "t": 69.873,
+   "t": 71.406,
    "type": "whoosh",
    "d": 0.4,
    "gain": 0.2
   },
   {
-   "t": 75.014,
+   "t": 77.661,
    "type": "whoosh",
    "d": 0.4,
    "gain": 0.2
@@ -552,8 +1655,8 @@
    "C",
    "E"
   ],
-  "final": 79.672,
-  "swell_from": 59.321,
-  "payoff": 72.973
+  "final": 82.133,
+  "swell_from": 60.064,
+  "payoff": 74.506
  }
 }

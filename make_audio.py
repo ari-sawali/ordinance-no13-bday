@@ -40,55 +40,33 @@ for s in cues['segs']:
     place(vo, raw.reshape(-1, 2), s['at'], 0, 1.0)
     print('vo', s['file'], f"gain {gain:+.2f} dB")
 
-# ---------- MUSIK: piano sedih + strings, swell di payoff ----------
-NOTE = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
-def chord(name):
-    r = NOTE[name[0]]; rest = name[1:]
-    minor = rest.startswith('m') and not rest.startswith('maj'); root = 36 + r
-    while root < 41: root += 12
-    return [440 * 2 ** ((m - 69) / 12) for m in (root, root + (3 if minor else 4), root + 7)]
-def piano(f, d=2.6, vel=1.0):
-    t = tt(d)
-    s = sum((1 / n ** 1.7) * np.sin(2 * np.pi * f * n * t) * np.exp(-t * (1.5 + 0.55 * n)) for n in range(1, 7))
-    return s * np.minimum(1, t / 0.006) * vel
-def strings(freqs, d):
-    t = tt(d); s = np.zeros_like(t)
-    for f in freqs:
-        for det in (0.996, 1.0, 1.004):
-            ph = np.cumsum(np.full_like(t, 2 * np.pi * f * det / SR))
-            s += (2 * (ph / (2 * np.pi) % 1) - 1) / len(freqs)
-    s = filt(s, 'low', 850, 2)
-    env = np.minimum(1, t / 1.3) * np.minimum(1, (d - t) / 1.3)
-    return s * env * 0.5
-BAR = 4.0  # 60 BPM x 4
-bars = MUS['bars']; FINAL = MUS['final']; SWELL = MUS['swell_from']; PAY = MUS['payoff']
-# melodi piano cadangan per bar (indeks nada akor x oktaf), ritme jarang
-MEL = [[4, None, 3, None], [2, None, 4, None], [3, None, 2, None], [1, None, 2, None]]
-for bi in range(int(FINAL / BAR) + 1):
-    t0 = bi * BAR
-    if t0 > FINAL: break
-    ch = chord(bars[bi % len(bars)])
-    place(bed, strings([f * 2 for f in ch], BAR * 1.06), t0, 0, 0.30)
-    place(bed, piano(ch[0] / 2, 3.4, 0.85), t0, 0, 0.55)                    # akar rendah
-    place(bed, piano(ch[0], 3.0, 0.5), t0 + 0.02, -0.12, 0.5)
-    mel = MEL[bi % len(MEL)]
-    for beat_i, note_i in enumerate(mel):
-        if note_i is None: continue
-        f = ch[note_i % 3] * (4 if note_i < 3 else 8)
-        place(bed, piano(f, 2.4, 0.62), t0 + beat_i * 1.0 + 0.5, (beat_i - 1.5) * 0.16, 0.5)
-    if t0 >= SWELL:  # lapisan oktaf atas setelah match menyala
-        place(bed, strings([f * 4 for f in ch], BAR * 1.06), t0, 0, 0.13)
-    if t0 >= PAY:    # arpeggio lembut setelah suara kembali
-        for k, ni in enumerate((0, 1, 2, 1)):
-            place(bed, piano(ch[ni] * 8, 1.6, 0.34), t0 + k * 0.5, (k - 1.5) * 0.2, 0.45)
-# akor penutup
-fc = chord('Am')
-place(bed, strings([f * 2 for f in fc], 2.6), FINAL - 0.2, 0, 0.34)
-place(bed, piano(fc[0] / 2, 3.2, 0.8), FINAL - 0.2, 0, 0.5)
-# swell envelope global: naik dari SWELL-1 ke PAY+2.5
+# ---------- MUSIK: backsound asli genre (perintah Arri 2026-11-27 05:02) ----------
+# "In this town - Dreamcore (Roblox Nostalgia)" — Professor_Why88.
+# File: ~/workspace/ordinance-ep1-build/audio-ref/backsound.wav (44.1k stereo,
+# 182.4 dtk, -16.5 LUFS, loop 20.46 dtk, onset frase kuat di 0.71 dtk).
+# Entry di batas frase 0.71 dtk; ambil SATU potongan kontinu 82.4 dtk (= 4 loop
+# penuh, tanpa sambungan di tengah). Gain-stage -7 dB supaya VO tetap di atas,
+# ducking sama seperti bed lama, lift halus +2 dB menuju payoff, fade-out
+# musikal 79.0 -> akhir (kartu penutup mendarat lembut).
+BS_PATH = '/home/hatch/workspace/ordinance-ep1-build/audio-ref/backsound.wav'
+BS_OFF = 0.71
+with wave.open(BS_PATH) as w:
+    assert w.getframerate() == SR and w.getnchannels() == 2
+    bs = np.frombuffer(w.readframes(w.getnframes()), dtype='<i2').astype(np.float64) / 32768.0
+bs = bs.reshape(-1, 2)
+i0 = int(BS_OFF * SR)
+seg_bs = bs[i0:i0 + N]
+if len(seg_bs) < N:  # jaga-jaga: ulang dari awal loop bila kurang
+    seg_bs = np.concatenate([seg_bs, bs[i0:i0 + (N - len(seg_bs))]])
+bed[:len(seg_bs)] += seg_bs * (10 ** (-7.0 / 20))
 tt_all = np.arange(N) / SR
-sw = 1.0 + 0.55 * np.clip((tt_all - (SWELL - 1.0)) / ((PAY + 2.5) - (SWELL - 1.0)), 0, 1)
-bed *= sw[:, None]
+SWELL = MUS['swell_from']; PAY = MUS['payoff']
+lift = 1.0 + 0.26 * np.clip((tt_all - (SWELL - 1.0)) / ((PAY + 2.5) - (SWELL - 1.0)), 0, 1)
+bed *= lift[:, None]
+bed[:int(0.35 * SR)] *= np.linspace(0, 1, int(0.35 * SR))[:, None]           # fade-in bersih
+fo0, fo1 = int(79.0 * SR), int(DUR * SR)                                     # fade-out akhir
+bed[fo0:fo1] *= np.linspace(1, 0.30, fo1 - fo0)[:, None]
+print('backsound bed ok — entry', BS_OFF, 's, gain -7 dB, ducked under VO')
 
 # ducking: bed turun selama VO aktif
 duck = np.ones(N)
