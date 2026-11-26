@@ -131,8 +131,8 @@ const buildBubble = (text: string, accent = '#2c2015') => {
     c.font = '700 62px Poppins, Arial, sans-serif';
     lines.forEach((ln, i) => c.fillText(ln, 384, 152 + (i - (lines.length - 1) / 2) * 76));
   });
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: tex, transparent: true, depthWrite: false}));
-  sp.scale.set(3.9, 1.95, 1); sp.visible = false; sp.renderOrder = 5;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: tex, transparent: true, depthWrite: false, depthTest: false}));
+  sp.scale.set(3.9, 1.95, 1); sp.visible = false; sp.renderOrder = 10;
   return sp;
 };
 
@@ -154,7 +154,7 @@ const buildScene = (canvas: HTMLCanvasElement, assets: Awaited<ReturnType<typeof
   renderer.setSize(W, H); renderer.setPixelRatio(1);
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#0b0e1a');
-  scene.fog = new THREE.Fog('#0b0e1a', 30, 75);
+  scene.fog = new THREE.Fog('#0b0e1a', 14, 44);
   const camera = new THREE.PerspectiveCamera(58, W / H, 0.1, 300);
 
   const amb = new THREE.AmbientLight('#ffe9c9', 1.45); scene.add(amb);
@@ -301,10 +301,10 @@ const buildScene = (canvas: HTMLCanvasElement, assets: Awaited<ReturnType<typeof
       ch.add(box(0.11, 1.0, 0.11, '#54391f', lx, 0.5, lz));
     home.add(ch); return ch;
   };
-  mkChair(0.3, 2.15, Math.PI); mkChair(-1.7, 0.7, Math.PI / 2); mkChair(2.3, 0.7, -Math.PI / 2);
-  // tanaman
-  home.add(cyl(0.42, 0.34, 0.6, '#a3542e', -5.7, 0.3, -2.2, 14));
-  const plant = new THREE.Group(); plant.position.set(-5.7, 0.6, -2.2); home.add(plant);
+  mkChair(1.35, 2.5, Math.PI); mkChair(0.9, -1.25, 0); mkChair(-2.85, 0.7, Math.PI / 2);
+  // tanaman (sudut jauh, di luar semua jalur jalan & posisi karakter)
+  home.add(cyl(0.42, 0.34, 0.6, '#a3542e', -6.95, 0.3, -2.55, 14));
+  const plant = new THREE.Group(); plant.position.set(-6.95, 0.6, -2.55); home.add(plant);
   for (let i = 0; i < 5; i++) {
     const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.2, 1.15, 8), lam('#4e7a3a'));
     const a = (i / 5) * Math.PI * 2;
@@ -335,7 +335,7 @@ const buildScene = (canvas: HTMLCanvasElement, assets: Awaited<ReturnType<typeof
   jimmyB.group.position.set(0.95, 0, 1.15); jimmyB.group.rotation.y = Math.PI - 0.3; scene.add(jimmyB.group);
 
   // kue utama
-  const cake = buildCake(false); cake.g.position.set(HX + 0.3, 1.58, 0.7); scene.add(cake.g);
+  const cake = buildCake(false); cake.g.position.set(HX + 0.9, 1.58, 0.7); scene.add(cake.g);
   // topi pesta (di kepala Jimmy, tampil hanya shot sarapan)
   const hatTex = canvasTex(256, 256, (c) => {
     const cols = ['#e2603c', '#ffc93c', '#3fa7d6', '#6e8f63'];
@@ -415,15 +415,22 @@ function keyLerp<K extends unknown[]>(keys: K[], t: number): {a: K; b: K; k: num
   return {a: keys[keys.length - 1], b: keys[keys.length - 1], k: 0};
 }
 
-const updateScene = (r: Refs, frame: number) => {
+const updateScene = (r: Refs, frame: number, forceShot?: number) => {
   const t = frame / FPS;
-  const seg = cues.shots.find((s) => t >= s.from && t < s.to) ?? cues.shots[cues.shots.length - 1];
+  // tahan shot terakhir yang sudah mulai (celah antar segmen VO = tahan shot
+  // sebelumnya; fallback lama ke shot terakhir bikin scene kosong = blip)
+  let seg = cues.shots[0];
+  for (const s of cues.shots) if (t >= s.from) seg = s;
+  if (forceShot !== undefined) seg = cues.shots.find((s) => s.shot === forceShot) ?? seg;
   const shot = seg.shot;
   const p = Math.min(1, Math.max(0, (t - seg.from) / Math.max(0.01, seg.to - seg.from)));
   const e = Easing.inOut(Easing.cubic)(p);
   const L3 = (a: number[], b: number[], i: number) => a[i] + (b[i] - a[i]) * e;
-  const cam = (pf: number[], pt: number[], lf: number[], lt: number[]) => {
-    r.camera.position.set(L3(pf, pt, 0), L3(pf, pt, 1), L3(pf, pt, 2));
+  const cam = (pf: number[], pt: number[], lf: number[], lt: number[], sway = 0.02) => {
+    r.camera.position.set(
+      L3(pf, pt, 0) + Math.sin(frame * 0.019) * sway,
+      L3(pf, pt, 1) + Math.sin(frame * 0.023 + 1.3) * sway * 0.7,
+      L3(pf, pt, 2));
     r.camera.lookAt(L3(lf, lt, 0), L3(lf, lt, 1), L3(lf, lt, 2));
   };
   const breathe = (av: R6Avatar, ph: number) => { av.rig.position.y = Math.sin(frame * 0.055 + ph) * 0.02; };
@@ -451,7 +458,7 @@ const updateScene = (r: Refs, frame: number) => {
   r.jimmyB.group.visible = shot === 4;
   const inHome = !inBakery && shot !== 11;
   r.jimmy.group.visible = inHome;
-  r.grace.group.visible = inHome && shot <= 7;
+  r.grace.group.visible = inHome && (shot === 1 || shot === 2 || shot === 3 || shot === 7);
   r.frank.group.visible = inHome && (shot === 1 || shot === 2 || shot === 3);
   r.emma.group.visible = shot === 9 || shot === 10;
   r.cake.g.visible = shot >= 5 && shot <= 10;
@@ -475,7 +482,7 @@ const updateScene = (r: Refs, frame: number) => {
     const fade = Math.min(1, (at + dur - t) / 0.3);
     const s = lvl * popIn * Math.min(1, fade + 0.25);
     b.visible = s > 0.02;
-    b.position.set(av.group.position.x, av.group.position.y + 3.6 * (av.group.scale.x || 1) + 0.75, av.group.position.z);
+    b.position.set(av.group.position.x, av.group.position.y + 3.15 * (av.group.scale.x || 1) + 0.6, av.group.position.z);
     b.scale.set(3.9 * s, 1.95 * s, 1);
     b.material.rotation = wob ? Math.sin(frame * 0.5) * 0.02 * wob : 0;
     b.material.opacity = Math.min(1, s * 1.6);
@@ -501,9 +508,8 @@ const updateScene = (r: Refs, frame: number) => {
   r.candle.position.set(r.cake.g.position.x, r.cake.g.position.y + 2.1, r.cake.g.position.z);
 
   // posisi kue per shot (montase: geser kanan; near-miss: versi kecil di tangan Jimmy)
-  if (shot === 7) { r.cake.g.position.set(HX - 4.8, 0.95, -0.3); r.cake.g.scale.setScalar(0.62); }
-  else if (shot === 6) { r.cake.g.position.set(HX + 1.1, 1.58, 0.9); r.cake.g.scale.setScalar(1); }
-  else { r.cake.g.position.set(HX + 0.3, 1.58, 0.7); r.cake.g.scale.setScalar(1); }
+  if (shot === 7) { r.cake.g.position.set(HX - 4.95, 1.45, 0.1); r.cake.g.scale.setScalar(0.62); }
+  else { r.cake.g.position.set(HX + 0.9, 1.58, 0.7); r.cake.g.scale.setScalar(1); }
   r.door.rotation.y = 0;
 
   if (shot === 0) {
@@ -517,9 +523,9 @@ const updateScene = (r: Refs, frame: number) => {
     showBub(r.bubTom, r.tomB, S(0).at + 1.5, 3.4, 0.9);
     breathe(r.tomB, 0); breathe(r.kidB, 2);
   } else if (shot === 1) {
-    // PAGI: Jimmy di dekat jendela, penuh harap
-    cam([HX + 4.5, 3.1, 5.5], [HX + 4.1, 3.0, 4.6], [HX + 2.1, 2.5, 1.0], [HX + 2.1, 2.5, 1.0]);
-    r.jimmy.group.position.set(HX + 2.1, 0, 1.0); r.jimmy.group.rotation.y = 0.55;
+    // PAGI: Jimmy berdiri di depan meja (BUKAN di dalam meja), penuh harap
+    cam([HX + 5.4, 3.2, 6.6], [HX + 5.0, 3.05, 5.6], [HX + 2.75, 2.3, 1.7], [HX + 2.75, 2.3, 1.7], 0.03);
+    r.jimmy.group.position.set(HX + 2.9, 0, 2.75); r.jimmy.group.rotation.y = 0.5;
     r.jimmy.setFace('animeHopeful');
     r.jimmy.head.rotation.y = Math.sin(frame * 0.02) * 0.14;
     r.jimmy.armL.rotation.x = -0.25; r.jimmy.armR.rotation.x = -0.25;
@@ -527,27 +533,30 @@ const updateScene = (r: Refs, frame: number) => {
     r.frank.head.rotation.x = 0.3;
     r.frank.armR.rotation.x = -1.15;
   } else if (shot === 2) {
-    // Grace buru-buru lewat; Frank menatap kalender lalu menyiram tanaman
-    cam([HX + 3.9, 3.6, 7.4], [HX + 3.5, 3.4, 6.5], [HX - 1.5, 2.4, -1.2], [HX - 1.3, 2.4, -1.3]);
+    // Grace buru-buru lewat DI DEPAN kursi (jalur z=3.3 bersih dari meja/kursi);
+    // kamera menggeser mengikuti dia; Frank menatap kalender
+    cam([HX + 4.2, 3.6, 7.6], [HX + 3.4, 3.4, 6.6], [HX - 2.2, 2.4, -0.6], [HX - 0.6, 2.4, -0.9], 0.025);
     const gFrom = S(2).at, gTo = S(2).at + 3.4;
     const gp = Math.min(1, Math.max(0, (t - gFrom) / (gTo - gFrom)));
-    r.grace.group.position.x = HX - 6.2 + gp * 7.4;
-    r.grace.group.position.z = 1.5; r.grace.group.rotation.y = Math.PI / 2 - 0.2;
+    r.grace.group.position.x = HX - 6.2 + gp * 6.4;
+    r.grace.group.position.z = 3.3; r.grace.group.rotation.y = Math.PI / 2 - 0.2;
     if (gp > 0.02 && gp < 0.98) walk(r.grace, 0.55); else breathe(r.grace, 2);
     showBub(r.bubGrace, r.grace, S(2).at + 2.6, 2.2, 0.85);
     r.frank.head.rotation.x = 0.28;
     r.frank.armR.rotation.x = -1.15 + Math.sin(frame * 0.05) * 0.05;
+    r.jimmy.group.position.set(HX + 1.9, 0, -1.15); r.jimmy.group.rotation.y = -0.3;
     r.jimmy.setFace('animeHopeful');
     r.jimmy.head.rotation.y = -0.4 + Math.sin(frame * 0.03) * 0.05;
     breathe(r.jimmy, 0);
   } else if (shot === 3) {
-    // SARAPAN: topi pesta, tak seorang pun menoleh
-    cam([HX + 2.6, 3.2, 5.6], [HX + 2.4, 3.05, 4.9], [HX + 0.1, 2.45, -0.3], [HX + 0.1, 2.45, -0.3]);
-    r.jimmy.group.position.set(HX + 0.3, 0, -0.95); r.jimmy.group.rotation.y = 0.12;
+    // SARAPAN: ortu duduk DI KURSI yang benar (badan di luar slab meja, lutut di
+    // bawah meja); Jimmy berdiri di sisi jauh meja pakai topi pesta
+    cam([HX + 2.2, 3.9, 7.4], [HX + 1.9, 3.7, 6.4], [HX - 0.3, 2.15, 0.0], [HX - 0.3, 2.15, 0.0], 0.03);
+    r.jimmy.group.position.set(HX - 1.5, 0, -1.55); r.jimmy.group.rotation.y = 0.2;
     r.jimmy.setFace(t < seg.from + S(3).dur * 0.55 ? 'animeHopeful' : 'animeSad');
-    r.grace.group.position.set(HX - 1.6, 0, 0.15); r.grace.group.rotation.y = Math.PI / 2 + 0.4;
+    r.grace.group.position.set(HX + 0.9, 0, -1.25); r.grace.group.rotation.y = 0.05;
     sitPose(r.grace); r.grace.head.rotation.x = 0.42;
-    r.frank.group.position.set(HX + 2.2, 0, 0.15); r.frank.group.rotation.y = -Math.PI / 2 - 0.4;
+    r.frank.group.position.set(HX + 1.35, 0, 2.5); r.frank.group.rotation.y = Math.PI;
     sitPose(r.frank); r.frank.head.rotation.x = 0.42;
     breathe(r.jimmy, 1);
   } else if (shot === 4) {
@@ -561,18 +570,19 @@ const updateScene = (r: Refs, frame: number) => {
     showBub(r.bubJimmyB, r.jimmyB, S(4).at + 1.1, 2.4, 0.88);
     breathe(r.jimmyB, 1); breathe(r.tomB, 0);
   } else if (shot === 5) {
-    // MENUNGGU: kue sendiri di meja, sore menguning
-    cam([HX + 3.5, 3.3, 6.0], [HX + 3.1, 3.15, 5.0], [HX + 0.1, 2.6, -0.6], [HX + 0.1, 2.6, -0.7]);
-    r.jimmy.group.position.set(HX + 1.55, 0, 2.0); r.jimmy.group.rotation.y = 0.85;
+    // MENUNGGU: Jimmy duduk di kursi depan meja, kue di hadapannya, sore menguning
+    cam([HX + 3.6, 3.2, 6.3], [HX + 3.2, 3.05, 5.3], [HX + 0.9, 2.4, 0.9], [HX + 0.9, 2.4, 0.9], 0.03);
+    r.jimmy.group.position.set(HX + 1.35, 0, 2.5); r.jimmy.group.rotation.y = Math.PI;
     sitPose(r.jimmy, 1.06);
     r.jimmy.setFace('animeSad');
     r.jimmy.head.rotation.x = 0.22;
     r.jimmy.head.rotation.y = Math.sin(frame * 0.016) * 0.2;
     breathe(r.jimmy, 0);
   } else if (shot === 6) {
-    // MONTASE JAM: 18.00 serak, 21.00 bisik, 23.00 hilang
-    cam([HX + 2.6, 3.2, 4.9], [HX + 2.4, 3.1, 4.2], [HX - 1.15, 2.85, -0.9], [HX - 1.15, 2.85, -0.9]);
-    r.jimmy.group.position.set(HX - 1.3, 0, 0.5); r.jimmy.group.rotation.y = 0.12;
+    // MONTASE JAM: 18.00 serak, 21.00 bisik, 23.00 hilang — Jimmy berdiri di
+    // depan meja menatap jam dinding (tidak lagi di dalam meja)
+    cam([HX + 0.6, 3.1, 5.6], [HX + 0.3, 3.0, 4.8], [HX - 1.35, 2.6, 0.8], [HX - 1.35, 2.6, 0.8], 0.04);
+    r.jimmy.group.position.set(HX - 1.35, 0, 2.62); r.jimmy.group.rotation.y = -0.15;
     r.jimmy.setFace(t < EV.eleven ? 'animeSad' : 'animeCrying');
     if (t < EV.eleven) r.jimmy.armR.rotation.x = -0.5 + Math.sin(frame * 0.05) * 0.05;
     showBub(r.bubJ1, r.jimmy, EV.six + 0.25, EV.nine - EV.six - 0.4, 0.8, 1);
@@ -580,14 +590,15 @@ const updateScene = (r: Refs, frame: number) => {
     if (t >= EV.sign) {
       r.sign.visible = true;
       const sp2 = spr(frame, Math.round(EV.sign * FPS), 10, 200);
-      r.sign.position.set(HX - 0.92, 1.95 + 0.35 * sp2, 1.15);
+      r.sign.position.set(HX - 1.2, 1.5 + 0.35 * sp2, 1.8);
       r.sign.rotation.x = -0.12;
       r.jimmy.armL.rotation.x = -1.15; r.jimmy.armR.rotation.x = -1.15;
     }
     breathe(r.jimmy, 2);
   } else if (shot === 7) {
-    // NEAR-MISS 23.30: close-up — Jimmy menunjukkan kue ke Grace di pintu
-    cam([HX - 2.55, 3.1, 4.3], [HX - 2.7, 3.0, 3.6], [HX - 4.75, 2.4, -1.0], [HX - 4.75, 2.4, -1.0]);
+    // NEAR-MISS 23.30: close-up — Jimmy memegang kue di kedua tangan setinggi
+    // dada (posisi kue diselaraskan ke tangan), Grace di dekat pintu
+    cam([HX - 2.3, 3.0, 4.8], [HX - 2.5, 2.9, 4.1], [HX - 4.9, 2.1, -0.2], [HX - 4.9, 2.1, -0.2], 0.045);
     r.jimmy.group.position.set(HX - 4.4, 0, -0.7); r.jimmy.group.rotation.y = -0.6;
     r.jimmy.setFace('animeCrying');
     r.jimmy.armL.rotation.x = -1.25; r.jimmy.armR.rotation.x = -1.25;
@@ -603,9 +614,9 @@ const updateScene = (r: Refs, frame: number) => {
     }
     breathe(r.jimmy, 1);
   } else if (shot === 8) {
-    // 23.59: dapur gelap, Jimmy sendiri
-    cam([HX + 3.3, 3.4, 6.4], [HX + 3.0, 3.25, 5.5], [HX + 0.2, 2.2, 0.5], [HX + 0.2, 2.2, 0.5]);
-    r.jimmy.group.position.set(HX + 0.3, 0, 2.15); r.jimmy.group.rotation.y = Math.PI;
+    // 23.59: dapur gelap, Jimmy sendiri di kursi yang sama (kontinuitas shot 5)
+    cam([HX + 3.4, 2.9, 6.2], [HX + 3.0, 2.8, 5.2], [HX + 0.9, 2.1, 1.2], [HX + 0.9, 2.1, 1.2], 0.035);
+    r.jimmy.group.position.set(HX + 1.35, 0, 2.5); r.jimmy.group.rotation.y = Math.PI;
     sitPose(r.jimmy, 1.06);
     r.jimmy.setFace('animeCrying');
     r.jimmy.head.rotation.x = 0.38;
@@ -614,15 +625,18 @@ const updateScene = (r: Refs, frame: number) => {
   } else if (shot === 9 || shot === 10) {
     // PAYOFF: Emma + lilin; tengah malam suara Jimmy kembali
     const close = shot === 10;
-    cam(close ? [HX + 3.1, 3.2, 5.2] : [HX + 3.4, 3.3, 5.6],
-        close ? [HX + 2.9, 3.05, 4.6] : [HX + 3.0, 3.15, 4.7],
-        [HX - 0.3, 2.5, 0.4], [HX - 0.3, 2.5, 0.4]);
-    r.jimmy.group.position.set(HX + 0.75, 0, 1.35); r.jimmy.group.rotation.y = close ? -0.35 : -0.9;
+    // shot/reverse-shot: shot 9 dari belakang Jimmy ke Emma di seberang meja
+    // (wajah Emma + lilin terlihat); shot 10 kamera berbalik dari belakang Emma
+    // ke wajah Jimmy saat suaranya kembali
+    if (!close) cam([HX + 2.4, 3.6, 6.6], [HX + 2.1, 3.4, 5.7], [HX + 0.45, 2.35, 0.1], [HX + 0.45, 2.35, 0.1], 0.045);
+    else cam([HX + 2.5, 3.5, -2.5], [HX + 2.3, 3.35, -2.6], [HX + 1.35, 2.3, 2.3], [HX + 1.35, 2.3, 2.3], 0.045);
+    r.jimmy.group.position.set(HX + 1.35, 0, 2.5);
+    r.jimmy.group.rotation.y = close ? Math.PI + 0.25 : Math.PI;
     if (t < EV.voice_back) sitPose(r.jimmy, 1.06);
     else r.jimmy.group.position.y = 0.35 * spr(frame, Math.round(EV.voice_back * FPS), 12, 170);
     r.jimmy.setFace(t < EV.voice_back + 0.35 ? 'animeCrying' : 'animeHappy');
     r.jimmy.head.rotation.x = t < EV.voice_back ? 0.3 : 0.05;
-    r.emma.group.position.set(HX - 0.95, 0, 0.95); r.emma.group.rotation.y = Math.PI / 2 + 0.35;
+    r.emma.group.position.set(HX - 0.55, 0, -1.3); r.emma.group.rotation.y = 0.45;
     r.emma.setFace(t < EV.wish ? 'animeSoft' : 'animeGentle');
     r.emma.armR.rotation.x = -0.95;
     r.emma.armL.rotation.x = -0.3;
@@ -633,25 +647,31 @@ const updateScene = (r: Refs, frame: number) => {
   r.renderer.render(r.scene, r.camera);
 };
 
-const ThreeScene: React.FC = () => {
+const ThreeScene: React.FC<{forceShot?: number; opacity?: number}> = ({forceShot, opacity = 1}) => {
   const frame = useCurrentFrame();
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
   const refsRef = React.useRef<Refs | null>(null);
   const buildingRef = React.useRef(false);
+  const fsRef = React.useRef(forceShot);
+  fsRef.current = forceShot;
   const [handle] = React.useState(() => delayRender('three-r6-bday'));
   React.useLayoutEffect(() => {
     if (!refsRef.current && canvasRef.current && !buildingRef.current) {
       buildingRef.current = true;
       loadR6Assets().then((assets) => {
         refsRef.current = buildScene(canvasRef.current!, assets);
-        updateScene(refsRef.current, frame);
+        updateScene(refsRef.current, frame, fsRef.current);
         continueRender(handle);
       });
       return;
     }
-    if (refsRef.current) updateScene(refsRef.current, frame);
+    if (refsRef.current) updateScene(refsRef.current, frame, fsRef.current);
   });
-  return <canvas ref={canvasRef} width={W} height={H} style={{width: W, height: H, display: 'block'}} />;
+  const overlay = forceShot !== undefined;
+  return <canvas ref={canvasRef} width={W} height={H} style={{
+    width: W, height: H, display: 'block', opacity,
+    position: overlay ? 'absolute' : 'relative', left: 0, top: 0,
+  }} />;
 };
 
 const useFonts = () => {
@@ -677,7 +697,22 @@ export const Main: React.FC = () => {
   const {fps} = useVideoConfig();
   const t = frame / fps;
   const sub = cues.subtitles.find((x) => t >= x.start && t < x.end);
-  const curShot = (cues.shots.find((s) => t >= s.from && t < s.to) ?? cues.shots[cues.shots.length - 1]).shot;
+  let curSeg = cues.shots[0];
+  for (const s of cues.shots) if (t >= s.from) curSeg = s;
+  const curShot = curSeg.shot;
+  // transisi sinematik: dissolve untuk potongan satu ruangan, dip-to-black
+  // untuk lompatan lokasi/waktu (menutup potongan tepat di titik hitam)
+  const DISSOLVE_INTO = [2, 3, 9, 10];
+  const DIP_INTO = [1, 4, 5, 6, 7, 8, 11];
+  let dissolve: {shot: number; opacity: number} | null = null;
+  let dip = 0;
+  for (const s of cues.shots) {
+    const d = frame - Math.round(s.from * FPS);
+    if (DISSOLVE_INTO.includes(s.shot) && Math.abs(d) <= 5)
+      dissolve = {shot: s.shot, opacity: (d + 5) / 10};
+    if (DIP_INTO.includes(s.shot) && Math.abs(d) <= 6)
+      dip = Math.max(dip, 1 - Math.abs(d) / 6);
+  }
   const inShot0 = curShot === 0;
   const inEnd = curShot === 11;
   const capTop = (curShot === 7 || curShot === 9 || curShot === 10) ? 1120 : 1190;
@@ -699,6 +734,7 @@ export const Main: React.FC = () => {
   return (
     <AbsoluteFill style={{backgroundColor: '#0b0e1a', fontFamily: 'Pop, sans-serif'}}>
       <ThreeScene />
+      {dissolve && <ThreeScene forceShot={dissolve.shot} opacity={dissolve.opacity} />}
       <Audio src={staticFile('mix.wav')} />
 
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(3,4,10,0.30) 0%, transparent 22%, transparent 78%, rgba(3,4,10,0.42) 100%)'}} />
@@ -773,6 +809,7 @@ export const Main: React.FC = () => {
         </>
       )}
 
+      {dip > 0 && <AbsoluteFill style={{backgroundColor: '#000', opacity: dip, zIndex: 24}} />}
       <AbsoluteFill style={{backgroundColor: '#000', opacity: fadeOut, zIndex: 30}} />
     </AbsoluteFill>
   );
